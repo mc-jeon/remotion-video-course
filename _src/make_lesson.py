@@ -280,7 +280,6 @@ home += ('<div class="sec"><h2>준비물</h2><div class="two">'
          '<figure><img src="practice/달빛베이커리_크루아상.jpg" alt="크루아상 사진"/><figcaption>달빛베이커리_크루아상.jpg</figcaption>'
          '<a class="dlbtn" href="practice/달빛베이커리_크루아상.jpg" download>📥 크루아상 사진 받기</a></figure></div>'
          '<p class="credit">사진: Pexels(catscoming) · Unsplash(Olga Petnyunene) — 무료 사용 라이선스. 「달빛 베이커리」는 실습용 가상 브랜드입니다.</p></div>')
-home += tip('p', '📺 이 과정은 CONNECT AI LAB 「바이브코딩으로 영상 만들기」(2026.10.09) 영상의 내용을 바탕으로 재구성했습니다.')
 home += pagenav(None, ('setup', '준비 · Claude Code 웹 세션 열기')) + '</div>'
 pages.append(('home', '', '개요', '과정 안내', home))
 
