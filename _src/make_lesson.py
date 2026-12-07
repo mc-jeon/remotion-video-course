@@ -513,7 +513,7 @@ p += ('<div class="sec"><h2>용어</h2><div class="gloss">'
           ('결과물', '세션에서 만든 파일 목록. 오른쪽 패널'), ('Noto Sans KR', '구글이 무료로 배포하는 한글 글꼴')])
       + '</div></div>')
 p += ('<div class="sec"><h2>강사용</h2><div class="two">'
-      + chk('강의 전 체크리스트', ['수강생 요금제에서 claude.ai/code 사용 가능 여부 확인', '시연 계정 3개(Claude·GPT·Gemini) 로그인', '예시 영상(5초·v2~v4·20초) 미리 렌더링',
+      + chk('강의 전 체크리스트', ['수강생 사전 안내문 발송 (일시·장소·이용 가능 요금제 채우기, 3일 전)', '수강생 요금제에서 claude.ai/code 사용 가능 여부 확인', '시연 계정 3개(Claude·GPT·Gemini) 로그인', '예시 영상(5초·v2~v4·20초) 미리 렌더링',
                               '실습 사진 2장 링크 동작 확인', '교육장 와이파이에서 claude.ai 접속 확인'])
       + '<div class="card"><h4><span class="bar"></span>시간 조절 팁</h4><ul>'
         '<li>늦어지면 3-4(되돌리기)와 5-1 퀴즈를 줄입니다.</li>'
