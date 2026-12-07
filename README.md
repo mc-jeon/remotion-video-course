@@ -1,6 +1,7 @@
 # 말로 만들고 말로 고치는 영상 — Claude Code × Remotion 바이브코딩 실습 교안
 
 - 교안: https://mc-jeon.github.io/remotion-video-course/
+- 같은 내용 Cloudflare: https://remotion-video-course.edunfuture.workers.dev/ (`bash _src/deploy_cloudflare.sh`)
 - 대상: 비개발자 직장인 · 3시간 30분 · 설치 없이 브라우저(claude.ai/code)로 실습
 - 기준일: 2026-12-08 (claude.ai/code 실제 화면으로 리허설)
 
