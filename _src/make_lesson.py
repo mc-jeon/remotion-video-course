@@ -63,15 +63,7 @@ P['H'] = """첨부한 [크루아상] 사진으로 [6]초짜리 '제품 특징 �
 - 점은 물결처럼 고리가 퍼지며 깜빡이게
 - 한글 글꼴은 Noto Sans KR
 완성 후 마지막 장면을 캡처해서 글자·선이 사진이나 화면 밖으로 벗어나지 않는지 확인해 줘."""
-P['H2'] = """아래는 '리모션 실습 갤러리' [53번 특징 콜아웃] 예제 코드야. 이 코드로 Remotion 프로젝트를 만들고 mp4로 렌더링해 줘.
-- 제품 사진은 첨부한 [크루아상] 사진으로 바꿔 줘(사진 배경을 지워 제품만 보이게).
-- 특징 글자: '[버터 72겹]'([BUTTER LAYERS]), '[매일 아침 7시]'([FRESH BAKED]), '[한 개 90g]'([NET WT.])
-- 헤드라인: '[달빛 베이커리 크루아상]'
-- 점 위치는 [크루아상] 위에 오도록 맞춰 줘.
-- ./font 파일이 없으면 Noto Sans KR로 만들어 줘.
-- 오른쪽 아래 채널 표시(BrandMark)는 빼 줘.
-
-(여기에 갤러리에서 [코드 복사]한 코드를 붙여넣기)"""
+P['H2'] = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'h2_prompt.txt'), encoding='utf-8').read().rstrip()
 P['DEMO'] = """Remotion과 Three.js로 6초짜리 3D 하트 영상을 만들어 mp4로 렌더링해 줘.
 - 1080x1080, 30fps, 배경 [진한 남색], 흰색 조명
 - 하트가 오른쪽에서 들어와 가운데에서 천천히 회전
@@ -93,7 +85,7 @@ P['FONT'] = """한글 글꼴을 Noto Sans KR로 바꿔서 다시 렌더링해 �
 FILES = {'A': '지시문A_첫영상.txt', 'B': '지시문B_글자수정.txt', 'C': '지시문C_색과움직임.txt',
          'D': '지시문D_프레임구간.txt', 'E': '지시문E_되돌리기.txt', 'F': '지시문F_20초홍보영상.txt',
          'G1': '지시문G1_장면수정.txt', 'G2': '지시문G2_가격표추가.txt', 'FRAME': '나의_영상지시문_틀.txt',
-         'DEMO': '강사시연_3D하트.txt', 'H': '지시문H_특징콜아웃.txt', 'H2': '지시문H2_갤러리코드.txt'}
+         'DEMO': '강사시연_3D하트.txt', 'H': '지시문H_특징콜아웃.txt', 'H2': '지시문H2_콜아웃코드.txt'}
 
 
 def hi(text):
@@ -101,14 +93,14 @@ def hi(text):
     return re.sub(r'\[([^\]]*)\]', lambda m: f'<span class="hi">[{m.group(1)}]</span>', E(text))
 
 
-def pbox(key, label, tag='Claude Code', file_id=None):
+def pbox(key, label, tag='Claude Code', file_id=None, code=False):
     t = P[key]
     fid = f'pf-{key}'
     btn = ''
     if file_id:
         btn = f'<button class="file-btn" type="button" data-file="{fid}" data-name="{FILES[key]}">📥 파일로 받기</button>'
     return (f'<div class="pbox"><div class="pbox-top"><span class="lbl"><span class="dot"></span>{E(label)}</span>'
-            f'<span class="tag">{E(tag)}</span>{btn}</div><pre id="{fid}">{hi(t)}</pre></div>')
+            f'<span class="tag">{E(tag)}</span>{btn}</div><pre id="{fid}"' + (' class="code"' if code else '') + f'>{E(t) if code else hi(t)}</pre></div>')
 
 
 def try_(inner, title='✍️ 바로 해 보기'):
@@ -212,6 +204,7 @@ def frames(segs, total=150):
 
 
 EXTRA_CSS = """
+.pbox pre.code{font-family:Consolas,"D2Coding",monospace;font-size:12.5px;line-height:1.6;white-space:pre;overflow:auto;max-height:460px;word-break:normal;}
 .fstrip{display:flex;gap:3px;margin:12px auto 4px;border-radius:12px;overflow:hidden;}
 .fstrip .fs{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:6px;}
 .fstrip .fs b{font-size:14px;font-weight:900;} .fstrip .fs span{font-size:11px;opacity:.85;}
@@ -477,12 +470,14 @@ p += tcard('p4-5', '4-5', '더 해 보기: 갤러리 예제처럼 특징 콜아�
                ['52 제품 캐러셀', '제품이 하나씩 옆으로 넘어오며 배경색이 바뀜', '제품 3개 이상일 때 어울림'],
                ['<b>53 특징 콜아웃 ✔</b>', '제품 위 점에서 선이 그려지며 특징 글자가 붙음', '<b>사진 1장으로 바로 됨, 제품 설명에 바로 쓰기 좋음</b>']])
            + lec('"방법은 두 가지입니다. <strong>A</strong>는 결과 영상을 보고 움직임을 말로 설명하는 방법, <strong>B</strong>는 갤러리에 공개된 코드를 그대로 붙여넣고 사진과 글자만 바꿔 달라고 하는 방법입니다. 어느 쪽이든 Claude가 우리 사진에 맞게 고쳐 줍니다."')
-           + '<div class="vs"><div class="vb"><h5>A. 말로 설명하기</h5><p>효과 이름(스프링, 선 그리기, 물결 고리)과 시간만 말합니다. 갤러리가 없어도 되고, 내 업무 영상에 바로 응용할 수 있습니다.</p></div>'
-             '<div class="vb"><h5>B. 갤러리 코드 붙여넣기</h5><p>갤러리 53번을 열어 [코드 복사] → 입력창에 지시문 H2를 붙이고 그 아래에 Ctrl+V. 원작과 거의 같은 움직임이 나옵니다.</p></div></div>'
+           + '<div class="vs"><div class="vb"><h5>A. 말로 설명하기</h5><p>효과 이름(스프링, 선 그리기, 물결 고리)과 시간만 말합니다. Claude가 코드를 새로 쓰므로, 내 업무 영상에 바로 응용할 수 있습니다.</p></div>'
+             '<div class="vb"><h5>B. 완성 코드 붙여넣기</h5><p>크루아상에 맞게 고쳐 둔 코드를 <b>📋 복사 한 번</b>으로 붙여넣습니다. 지시문과 코드가 한 상자에 들어 있어 따로 찾을 것이 없습니다.</p></div></div>'
            + try_(pbox('H', '지시문 H · A. 말로 설명하기', file_id=True), '✍️ A. 새 세션에서 크루아상 사진 1장 + 지시문 H')
-           + try_(pbox('H2', '지시문 H2 · B. 갤러리 코드 붙여넣기', file_id=True)
-                  + '<p style="font-size:13px;margin-top:8px">① <a href="https://www.aicitybuilders.com/remotion#53" target="_blank" rel="noopener">갤러리 53번 특징 콜아웃</a>에서 <b>코드 복사</b> '
-                    '② 새 세션에 크루아상 사진 첨부 ③ 지시문 H2를 붙여넣고 맨 아래 줄을 지운 뒤 Ctrl+V로 코드 붙여넣기 ④ ↵ 보내기</p>', '✍️ B. 갤러리 코드로 해 보기')
+           + try_('<p style="font-size:13px;margin:0 0 8px">① 새 세션 열기 ② ＋로 크루아상 사진 첨부 ③ 아래 상자의 <b>📋 복사</b> → 입력창에 Ctrl+V ④ ↵ 보내기</p>'
+                  + pbox('H2', '지시문 H2 · B. 완성 코드 (지시 + font.ts + Scene.tsx)', file_id=True, code=True)
+                  + '<p style="font-size:12.5px;color:#6b6f86;margin-top:8px">코드 원본: CONNECT AI LAB 리모션 실습 갤러리 53번 「특징 콜아웃」. 사진 카드·점 위치·색·문구를 달빛 베이커리 크루아상에 맞게 바꾸고, 채널 표시를 뺐습니다.</p>',
+                  '✍️ B. 새 세션에서 크루아상 사진 1장 + 완성 코드')
+           + '<div class="formula">코드에서 바꿔 볼 곳 = <span class="pl">HEADLINE</span> 헤드라인 · <span class="pl o">CALLOUTS</span> 특징 글자와 점 위치(u·v) · <span class="pl g">BG1·BG2</span> 배경색 · <span class="pl r">at</span> 나타나는 프레임</div>'
            + '<div class="two">' + shot('S4-5.jpg', [], w=1536, h=674, crop=(888, 190, 1536, 560), note='A. 말로 설명하기 결과 (약 5분). 스킬 설치·확인까지 Claude가 진행') + shot('S4-5b.jpg', [], w=1536, h=674, crop=(888, 190, 1536, 560), note='B. 갤러리 코드 결과 (약 3~4분). 사진 배경을 지워 제품만 오려 냄') + '</div>'
            + tip('r', '⚠ <strong>코드만 붙여넣으면 영상이 안 나옵니다.</strong> 리허설에서 지시 없이 코드만 보내자 Claude가 코드만 고치고 mp4는 만들지 않았으며, 특징 문구도 마음대로 지었습니다. 첫 줄에 <b>"이 코드로 Remotion 프로젝트를 만들고 mp4로 렌더링해 줘"</b>와 바꿀 글자를 꼭 씁니다. 이미 보냈다면 같은 세션에서 그 문장을 이어서 보내면 됩니다.')
            + tip('p', '💡 갤러리 공개 코드는 연습용으로 씁니다. 만든 영상을 외부에 공개할 때는 갤러리의 이용 조건을 확인하고, 내 업무 영상은 A 방법(말로 설명)으로 만드는 것을 권합니다. 사진 배경 지우기는 흰 배경처럼 단순한 사진에서 잘 됩니다.'))
