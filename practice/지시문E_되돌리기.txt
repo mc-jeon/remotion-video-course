@@ -1,0 +1,2 @@
+[moonlight-v4.mp4]의 [로고 등장 움직임]만 [moonlight-v3.mp4] 때처럼 되돌려서
+[moonlight-v5.mp4]로 렌더링해 줘. 나머지는 그대로 둬.
