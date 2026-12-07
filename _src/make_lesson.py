@@ -280,8 +280,7 @@ home += ('<div class="sec"><h2>준비물</h2><div class="two">'
          '<figure><img src="practice/달빛베이커리_크루아상.jpg" alt="크루아상 사진"/><figcaption>달빛베이커리_크루아상.jpg</figcaption>'
          '<a class="dlbtn" href="practice/달빛베이커리_크루아상.jpg" download>📥 크루아상 사진 받기</a></figure></div>'
          '<p class="credit">사진: Pexels(catscoming) · Unsplash(Olga Petnyunene) — 무료 사용 라이선스. 「달빛 베이커리」는 실습용 가상 브랜드입니다.</p></div>')
-home += tip('p', '📺 이 과정은 CONNECT AI LAB 「바이브코딩으로 영상 만들기」(2026.10.09) 영상의 내용을 바탕으로 재구성했습니다. '
-                 '원작자의 예제 갤러리는 <a href="https://www.youtube.com/watch?v=7NBu5IW_2Xw" target="_blank" rel="noopener">원 영상 설명란</a>에서 확인하세요.')
+home += tip('p', '📺 이 과정은 CONNECT AI LAB 「바이브코딩으로 영상 만들기」(2026.10.09) 영상의 내용을 바탕으로 재구성했습니다.')
 home += pagenav(None, ('setup', '준비 · Claude Code 웹 세션 열기')) + '</div>'
 pages.append(('home', '', '개요', '과정 안내', home))
 
@@ -349,8 +348,7 @@ p += tcard('p1-3', '1-3', 'Remotion이 뭔가요', 5, 3, 4,
            '<div class="gl"><b>렌더링</b>코드를 실제 mp4 영상 파일로 굽는 과정</div>'
            '<div class="gl"><b>오픈소스</b>만든 사람이 누구나 쓰도록 공개한 프로그램</div>'
            '<div class="gl"><b>세션</b>Claude Code에서 하나의 작업 공간 + 대화</div></div>'
-           + tip('r', '⚖️ <strong>라이선스</strong> 개인, 직원 3명 이하 회사, 비영리 단체는 무료입니다. 그 밖의 회사가 업무에 쓰면 회사 라이선스가 필요합니다 '
-                      '(<a href="https://www.remotion.dev/license" target="_blank" rel="noopener">remotion.dev/license</a>). '
+           + tip('r', '⚖️ <strong>라이선스</strong> 개인, 직원 3명 이하 회사, 비영리 단체는 무료입니다. 그 밖의 회사가 업무에 쓰면 회사 라이선스가 필요합니다. '
                       f'{TODAY} 기준이며, Remotion 5.0에서 조금 바뀔 예정이라고 공지되어 있습니다.') + SKILL)
 p += tcard('p1-4', '1-4', '확인 퀴즈', 3, 4, 4,
            quiz([('5초 영상(30fps)은 프레임 150장이다.', 'O', '5초 × 30장 = 150장입니다.'),
